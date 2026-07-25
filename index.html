@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>내 첫번째 아이디어 | My First Idea</title>
+    <meta name="description" content="위대한 모든 여정의 시작, 내 첫번째 아이디어를 기록하고 구상해보세요.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;600;700;900&family=Outfit:wght@400;600;800&display=swap"
+        rel="stylesheet">
+    <!-- FontAwesome CDN for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <canvas id="particle-canvas"></canvas>
+
+    <div class="glow-bg glow-1"></div>
+    <div class="glow-bg glow-2"></div>
+
+    <main class="container">
+        <!-- Top Nav Header -->
+        <header class="top-nav">
+            <div class="nav-brand">
+                <i class="fa-solid fa-cubes brand-icon"></i>
+                <span>Idea Vault</span>
+            </div>
+            <button class="nav-btn-view" id="viewIdeasBtn" title="기록한 아이디어 조회">
+                <i class="fa-solid fa-layer-group"></i>
+                <span>내 아이디어 조회</span>
+                <span class="ideas-count-badge" id="ideasCountBadge">0</span>
+            </button>
+        </header>
+
+        <!-- Badge -->
+        <div class="badge-container">
+            <span class="badge">
+                <i class="fa-solid fa-wand-magic-sparkles"></i> Spark of Innovation
+            </span>
+        </div>
+
+        <!-- Main Headline -->
+        <div class="hero-section">
+            <h1 class="main-title" id="mainTitle">
+                <span class="gradient-text">내 첫번째 아이디어</span>
+            </h1>
+            <p class="subtitle">위대한 모든 변화는 하나의 작은 생각에서 시작됩니다.</p>
+        </div>
+
+        <!-- Interactive Idea Card Workspace -->
+        <div class="card glass-card" id="ideaCard">
+            <div class="card-header">
+                <div class="card-title-group">
+                    <div class="icon-avatar">
+                        <i class="fa-solid fa-lightbulb"></i>
+                    </div>
+                    <div>
+                        <h2>Idea Workspace</h2>
+                        <span class="status-tag pulse-tag">작성 중</span>
+                    </div>
+                </div>
+                <div class="card-actions">
+                    <button class="btn-icon" id="likeBtn" title="좋아요">
+                        <i class="fa-regular fa-heart"></i> <span id="likeCount">0</span>
+                    </button>
+                    <button class="btn-icon" id="copyBtn" title="복사">
+                        <i class="fa-regular fa-copy"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="card-body">
+                <div class="input-group">
+                    <label for="ideaInput">아이디어 구상하기</label>
+                    <textarea id="ideaInput" placeholder="이 첫 번째 아이디어에 대한 머릿속 상상을 세부적으로 그려보세요..."></textarea>
+                </div>
+
+                <div class="tags-container">
+                    <span class="tag">#혁신</span>
+                    <span class="tag">#첫걸음</span>
+                    <span class="tag">#크리에이티브</span>
+                    <button class="add-tag-btn" id="addTagBtn"><i class="fa-solid fa-plus"></i> 태그 추가</button>
+                </div>
+            </div>
+
+            <div class="card-footer">
+                <button class="btn btn-primary" id="saveBtn">
+                    <i class="fa-solid fa-floppy-disk"></i> 아이디어 저장하기
+                </button>
+                <button class="btn btn-secondary" id="randomInspirationsBtn">
+                    <i class="fa-solid fa-dice-five"></i> 영감 얻기
+                </button>
+            </div>
+        </div>
+
+        <!-- Notification Toast -->
+        <div class="toast" id="toast">
+            <i class="fa-solid fa-circle-check"></i> <span id="toastMsg">저장되었습니다!</span>
+        </div>
+    </main>
+
+    <!-- Modal for Viewing Saved Ideas -->
+    <div class="modal-backdrop" id="ideasModal" aria-hidden="true">
+        <div class="modal-card glass-card">
+            <div class="modal-header">
+                <div class="modal-title-group">
+                    <div class="modal-icon">
+                        <i class="fa-solid fa-book-bookmark"></i>
+                    </div>
+                    <div>
+                        <h2>기록한 아이디어 목록</h2>
+                        <p class="modal-subtitle">저장했던 소중한 생각들을 언제든지 조회하고 활용해보세요.</p>
+                    </div>
+                </div>
+                <button class="modal-close-btn" id="closeModalBtn" title="닫기">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="modal-search-bar">
+                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                <input type="text" id="modalSearchInput" placeholder="검색하고 싶은 키워드나 태그를 입력하세요...">
+            </div>
+
+            <div class="modal-body">
+                <div class="ideas-list" id="ideasList">
+                    <!-- Dynamic List Items injected via JavaScript -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
